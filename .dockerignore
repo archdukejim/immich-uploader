@@ -1,0 +1,11 @@
+.git
+.gitignore
+.github
+tests
+uploads
+*.md
+!README.md
+__pycache__
+*.pyc
+.venv
+venv

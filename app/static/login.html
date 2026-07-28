@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🖼️</text></svg>">
+</head>
+<body>
+  <main class="shell narrow">
+    <h1>Upload pictures</h1>
+    <p class="sub">Enter the upload password to continue.</p>
+    <p class="alert" id="alert" hidden></p>
+    <form method="post" action="/login" class="login">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" autofocus required>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+  </main>
+  <script src="/static/login.js"></script>
+</body>
+</html>

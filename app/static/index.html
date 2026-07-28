@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload pictures</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🖼️</text></svg>">
+</head>
+<body>
+  <main class="shell">
+    <header class="head">
+      <div>
+        <h1>Upload pictures</h1>
+        <p class="sub" id="hint">Pictures are saved to the shared folder and picked up by Immich on the next scan.</p>
+      </div>
+      <form method="post" action="/logout" id="logout" hidden>
+        <button class="ghost" type="submit">Sign out</button>
+      </form>
+    </header>
+
+    <section class="album" id="albumRow" hidden>
+      <label for="album">Album folder <span class="opt">optional</span></label>
+      <input id="album" name="album" list="albums" autocomplete="off" placeholder="Leave empty to upload to the top level">
+      <datalist id="albums"></datalist>
+    </section>
+
+    <label class="drop" id="drop" for="picker">
+      <input id="picker" type="file" multiple accept="image/*" hidden>
+      <span class="drop-icon" aria-hidden="true">🖼️</span>
+      <span class="drop-title">Drop pictures here</span>
+      <span class="drop-sub">or click to choose files</span>
+    </label>
+
+    <section class="queue" id="queue" hidden>
+      <div class="queue-head">
+        <h2 id="summary">Ready</h2>
+        <div class="queue-actions">
+          <button class="ghost" id="clear" type="button">Clear finished</button>
+          <button class="primary" id="upload" type="button">Upload</button>
+        </div>
+      </div>
+      <ul class="items" id="items"></ul>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
